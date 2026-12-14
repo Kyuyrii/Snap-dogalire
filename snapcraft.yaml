@@ -15,6 +15,7 @@ apps:
     desktop: usr/share/applications/io.github.kyuyrii.dogalire.desktop
     common-id: io.github.kyuyrii.dogalire
     environment:
+      HOME: $SNAP_USER_COMMON
       QT_QPA_PLATFORMTHEME: xdgdesktopportal
       PYTHONPATH: $SNAP/kf6/usr/lib/python3/dist-packages:$SNAP/lib/python3.12/site-packages
       PATH: $PATH:$SNAP/lib/python3.12/site-packages/bin
