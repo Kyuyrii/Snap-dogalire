@@ -1,6 +1,6 @@
 name: dogalire
 base: core24
-version: '0.1'
+version: '0.2'
 adopt-info: dogalire-app
 platforms:
   amd64:
@@ -42,13 +42,19 @@ package-repositories:
 
 parts:
   dependencies:
-    plugin: nil
+    plugin: dump
+    source:
+      - on amd64: https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
+      - on arm64: https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip
     build-packages:
       - python3-pip
     stage-packages: [libmpv2]
     override-build: |
-      python3 -m pip install --upgrade --target="$CRAFT_PART_INSTALL/lib/python3.12/site-packages" yt-dlp mpv
+      craftctl default
+      python3 -m pip install --upgrade --target="$CRAFT_PART_INSTALL/lib/python3.12/site-packages" yt-dlp yt-dlp-ejs mpv
       sed -i '1s|^#!/snap/gnome-core26-sdk/current/usr/bin/python3|#!/usr/bin/env python3|' $CRAFT_PART_INSTALL/lib/python3.12/site-packages/bin/yt-dlp
+    organize:
+      deno: bin/deno
 
   kf6-cleanup:
     after: [dependencies]
