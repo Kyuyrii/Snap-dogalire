@@ -1,6 +1,6 @@
 name: dogalire
 base: core24
-version: '1.2'
+version: '1.3'
 adopt-info: dogalire-app
 platforms:
   amd64:
@@ -14,18 +14,25 @@ apps:
     command: usr/bin/dogalire
     desktop: usr/share/applications/io.github.kyuyrii.dogalire.desktop
     common-id: io.github.kyuyrii.dogalire
-    environment:
+    environment: &environment
       HOME: $SNAP_USER_COMMON
       QT_QPA_PLATFORMTHEME: xdgdesktopportal
       PYTHONPATH: $SNAP/kf6/usr/lib/python3/dist-packages:$SNAP/lib/python3.12/site-packages
-    extensions: [kde-neon-6]
-    plugs:
+    extensions: &extensions
+      - kde-neon-6
+    plugs: &plugs
       - home
       - removable-media
       - screen-inhibit-control
       - mount-observe
       - udisks2
       - optical-drive
+  create-relative-playlist:
+    command: usr/bin/dogalire --create-relative-playlist
+    desktop: usr/share/applications/io.github.kyuyrii.dogalire.create-relative-playlist.desktop
+    environment: *environment
+    extensions: *extensions
+    plugs: *plugs
 
 plugs:
   shared-memory:
