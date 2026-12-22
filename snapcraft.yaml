@@ -1,6 +1,6 @@
 name: dogalire
 base: core24
-version: '1.4'
+version: '1.5'
 adopt-info: dogalire-app
 platforms:
   amd64:
