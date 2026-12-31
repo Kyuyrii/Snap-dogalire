@@ -1,7 +1,7 @@
 name: dogalire
 base: core24
-version: '2.1'
-adopt-info: dogalire-app
+version: '2.2'
+adopt-info: dogalire
 platforms:
   amd64:
   arm64:
@@ -69,7 +69,7 @@ parts:
           cd "/snap/$snap/current" && find . -type f,l \( -name "*.so.*" -o -name "*.so" \) -exec rm -f "$CRAFT_PRIME/{}" \;
       done
 
-  dogalire-app:
+  dogalire:
     after: [kf6-cleanup]
     plugin: make
     source: https://github.com/Kyuyrii/Dogalire.git
